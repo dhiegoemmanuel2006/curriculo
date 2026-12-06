@@ -1,5 +1,5 @@
 # DHIEGO ANDRADE
-GAMA - DF | dhiego12052006@gmail.com | (61) 99660-0236
+BRASÍLIA - DF | dhiego12052006@gmail.com
 [Linkedin](https://www.linkedin.com/in/dhiegoandrade/) | [Github](https://github.com/dhiegoemmanuel2006)
 
 ## FORMAÇÃO
@@ -7,7 +7,7 @@ GAMA - DF | dhiego12052006@gmail.com | (61) 99660-0236
 
 ## HABILIDADES
 * **Linguagens:** Python, Golang, JavaScript, TypeScript, SQL.
-* **Dados & Engenharia:** Pandas, Apache Airflow, dbt, PostgreSQL, Redis, Kafka, LangChain, LangGraph, Craw4Al, Agentes de IA.
+* **Dados & Engenharia:** Pandas, Apache Airflow, dbt, PostgreSQL, Redis, Kafka, LangChain, LangGraph, Craw4AI, Agentes de IA.
 * **DevOps & Cloud:** Google Cloud Platform (GCP), Docker, Terraform, GitHub Actions, CI/CD.
 * **BI & Ferramentas:** Power BI, Looker Studio, Google Sheets, n8n.
 
@@ -19,12 +19,12 @@ Profissional de Engenharia de Software com experiência no desenvolvimento de au
 
 ## EXPERIÊNCIAS PROFISSIONAIS
 
-### CHATPLUS | Estagiário (08/2025 - Atual)
+### CHATPLUS | Estagiário (08/2025 - 09/2026) | Analista de Dados de Marketing (09/2026 - Atual)
 * Desenvolvi um fluxo automatizado em JavaScript para captação de mensagens de erro na plataforma e geração de relatórios técnicos em tempo real.
 * Construí automações, Chatbots e Agentes de IA via n8n para atendimento humanizado e eficaz no WhatsApp.
 * Desenvolvi um script em Python e Pandas para análise de dados de campanhas do WhatsApp, reduzindo em 90% o tempo necessário para geração de insights no Google Sheets.
 * Estruturei um fluxo automático de ingestão de métricas do Google Ads para o Google Sheets com visualização centralizada no Google Looker Studio.
-* Automação + Inteligência Artificial para categorização de clientes, produtos e segmentação de clientes. Que impulsionam campanhas, chegando a marcas como, investir R$ 5,12 em mensagens e trazer retorno em vendas de até R$ 1.349,32(ROA's = 263,5) tornando campanhas mais inteligentes.
+* Automação e Inteligência Artificial para categorização de clientes e segmentação, aplicada a campanhas: investimento de R$ 101,68 com retorno de R$ 34.318,51 em vendas (ROAS de 337,5).
 * Inteligência de Dados com IA para campanhas Whatsapp.
 * Executei rotinas avançadas de limpeza e tratamento de dados utilizando Python, Pandas, Google Sheets e Excel.
 * Atuei no suporte técnico aos usuários do sistema, garantindo a resolução ágil de problemas na plataforma.
@@ -51,6 +51,12 @@ Profissional de Engenharia de Software com experiência no desenvolvimento de au
 **Análise de Dados - Sinasc (Sistema de Informação sobre Nascidos Vivos)**
 * Realizei análise exploratória de dados (EDA) com foco em correlação linear utilizando Python e Pandas no ambiente Google Colab.
 * Desenvolvi relatórios analíticos e apresentações visuais com os resultados estatísticos encontrados para a disciplina de Análise e Comunicação de Dados.
+
+## RECONHECIMENTOS
+
+* **Embaixador Estudantil em Inteligência Artificial | Google 2026** - programa de capacitação em Gemini e liderança para estudantes universitários.
+* **Maratona SBC de Computação 2026** - menção honrosa.
+* **Olimpíada Brasileira de Informática 2026** - nível sênior.
 
 ## IDIOMAS
 * Inglês - Intermediário;

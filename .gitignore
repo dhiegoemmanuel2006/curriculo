@@ -1,0 +1,6 @@
+
+# Artefatos de pré-visualização
+.chrome/
+preview*.png
+preview-print.pdf
+print-preview-*.png
