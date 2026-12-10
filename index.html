@@ -38,7 +38,60 @@
             font-family: var(--sans);
             font-size: 15px;
             line-height: 1.55;
-            padding: 2.5rem 1rem 4rem;
+            padding: 1.5rem 1rem 4rem;
+        }
+
+        /* SELETOR DE IDIOMA */
+
+        .lang-bar {
+            max-width: 52rem;
+            margin: 0 auto 0.75rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .lang-btn {
+            appearance: none;
+            border: 0;
+            border-right: 1px solid var(--rule);
+            background: transparent;
+            color: var(--ink-soft);
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            padding: 0.42rem 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.12s ease, color 0.12s ease;
+        }
+
+        .lang-btn:last-child {
+            border-right: 0;
+        }
+
+        .lang-btn:hover:not([aria-pressed="true"]) {
+            color: var(--ink);
+            background: #f7f7f5;
+        }
+
+        .lang-btn[aria-pressed="true"] {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .lang-btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+            position: relative;
+            z-index: 1;
         }
 
         .page {
@@ -269,6 +322,7 @@
                 padding: 0;
             }
 
+            .lang-bar,
             .print-btn {
                 display: none;
             }
@@ -348,7 +402,16 @@
 
         @media (max-width: 640px) {
             body {
-                padding: 1rem 0.75rem 3.5rem;
+                padding: 0.75rem 0.75rem 3.5rem;
+            }
+
+            .lang-bar {
+                margin-bottom: 0.6rem;
+            }
+
+            .lang-btn {
+                padding: 0.45rem 0.7rem;
+                font-size: 0.76rem;
             }
 
             .page {
@@ -376,40 +439,46 @@
 </head>
 <body>
 
+    <div class="lang-bar" role="region" aria-label="Idioma do currículo" data-i18n-aria="langBarAria">
+        <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="langSwitchAria">
+            <button type="button" class="lang-btn" data-lang="pt" lang="pt-BR" aria-pressed="true">Português</button>
+            <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button>
+            <button type="button" class="lang-btn" data-lang="es" lang="es" aria-pressed="false">Español</button>
+        </div>
+    </div>
+
     <div class="page">
 
         <header>
             <h1>Dhiego Andrade</h1>
-            <p class="headline">Engenharia de IA e Dados · Engenharia de Software na UFG</p>
+            <p class="headline" data-i18n="headline">Engenharia de IA e Dados · Engenharia de Software na UFG</p>
             <p class="contact">
                 <span class="contact-item"><a href="mailto:dhiego12052006@gmail.com">dhiego12052006@gmail.com</a></span>
                 <span class="contact-item"><a href="https://www.linkedin.com/in/dhiegoandrade/" target="_blank" rel="noopener noreferrer">linkedin.com/in/dhiegoandrade</a></span>
                 <span class="contact-item"><a href="https://github.com/dhiegoemmanuel2006" target="_blank" rel="noopener noreferrer">github.com/dhiegoemmanuel2006</a></span>
-                <span class="contact-item">Brasília, DF</span>
+                <span class="contact-item" data-i18n="location">Brasília, DF</span>
             </p>
         </header>
 
         <section>
-            <h2 class="label">Perfil</h2>
+            <h2 class="label" data-i18n="secProfile">Perfil</h2>
             <p class="summary">
-                Engenharia de Software na UFG, atuando em análise de dados e IA no setor de marketing digital.
-                Construo automações e agentes que rodam em produção, com foco em pipelines de dados, integração de LLMs
-                e geração de relatórios que substituem trabalho manual. <strong>Objetivo:</strong> posição em Engenharia de IA ou Engenharia de Dados.
+                <span data-i18n="summaryBody">Engenharia de Software na UFG, atuando em análise de dados e IA no setor de marketing digital. Construo automações e agentes que rodam em produção, com foco em pipelines de dados, integração de LLMs e geração de relatórios que substituem trabalho manual. </span><strong data-i18n="summaryObjectiveLabel">Objetivo:</strong><span data-i18n="summaryObjectiveText"> posição em Engenharia de IA ou Engenharia de Dados.</span>
             </p>
         </section>
 
         <section>
-            <h2 class="label">Experiência</h2>
+            <h2 class="label" data-i18n="secExperience">Experiência</h2>
 
             <div class="entry">
                 <div class="entry-head">
                     <div>
                         <div class="entry-title">ChatPlus</div>
-                        <div class="entry-role">Analista de Dados de Marketing · antes, estagiário</div>
+                        <div class="entry-role" data-i18n="expChatplusRole">Analista de Dados de Marketing · antes, estagiário</div>
                     </div>
-                    <div class="entry-date">08/2025 a atual</div>
+                    <div class="entry-date" data-i18n="expChatplusDate">08/2025 a atual</div>
                 </div>
-                <ul class="bullets">
+                <ul class="bullets" data-i18n-bullets="expChatplusBullets">
                     <li>Desenvolvi em Python e Pandas o script de análise de campanhas de WhatsApp que reduziu em 90% o tempo de geração de insights no Google Sheets.</li>
                     <li>Construí automações, chatbots e agentes de IA em n8n para atendimento no WhatsApp, com engenharia de prompt e baixa intervenção humana.</li>
                     <li>Apliquei categorização de clientes e segmentação com IA em campanhas: investimento de R$ 101,68 com retorno de R$ 34.318,51 em vendas.</li>
@@ -423,11 +492,11 @@
                 <div class="entry-head">
                     <div>
                         <div class="entry-title">Webba Automação e Sistemas</div>
-                        <div class="entry-role">Desenvolvedor Fullstack</div>
+                        <div class="entry-role" data-i18n="expWebbaRole">Desenvolvedor Fullstack</div>
                     </div>
-                    <div class="entry-date">12/2025 a 02/2026</div>
+                    <div class="entry-date" data-i18n="expWebbaDate">12/2025 a 02/2026</div>
                 </div>
-                <ul class="bullets">
+                <ul class="bullets" data-i18n-bullets="expWebbaBullets">
                     <li>Arquitetei sistema de multiatendimento em tempo real com persistência de mensagens em Golang (Fiber), Node.js, TypeScript e React.</li>
                     <li>Implementei integração com a API Whatsmeow e com a API Oficial do WhatsApp, incluindo criação e homologação de aplicativos no painel Meta.</li>
                     <li>Desenvolvi integração assíncrona com ChatGPT, Claude e Gemini para automação de conversas.</li>
@@ -437,17 +506,17 @@
         </section>
 
         <section>
-            <h2 class="label">Projetos</h2>
+            <h2 class="label" data-i18n="secProjects">Projetos</h2>
 
             <div class="entry">
                 <div class="entry-head">
                     <div>
                         <div class="entry-title">Urban AI</div>
-                        <div class="entry-role">Infraestrutura em nuvem</div>
+                        <div class="entry-role" data-i18n="projUrbanRole">Infraestrutura em nuvem</div>
                     </div>
-                    <div class="entry-date">Google Cloud</div>
+                    <div class="entry-date" data-i18n="projUrbanDate">Google Cloud</div>
                 </div>
-                <ul class="bullets">
+                <ul class="bullets" data-i18n-bullets="projUrbanBullets">
                     <li>Provisão de infraestrutura como código na GCP com Terraform.</li>
                     <li>Scripts de CI/CD modularizados para deploy automatizado e isolamento entre homologação e produção.</li>
                 </ul>
@@ -456,12 +525,12 @@
             <div class="entry">
                 <div class="entry-head">
                     <div>
-                        <div class="entry-title">Automação de Newsletter com IA</div>
-                        <div class="entry-role">Pipeline ETL e multi-agente</div>
+                        <div class="entry-title" data-i18n="projNewsTitle">Automação de Newsletter com IA</div>
+                        <div class="entry-role" data-i18n="projNewsRole">Pipeline ETL e multi-agente</div>
                     </div>
-                    <div class="entry-date">Python e LangGraph</div>
+                    <div class="entry-date" data-i18n="projNewsDate">Python e LangGraph</div>
                 </div>
-                <ul class="bullets">
+                <ul class="bullets" data-i18n-bullets="projNewsBullets">
                     <li>Pipeline de web scraping em portais de notícias com Python e BeautifulSoup.</li>
                     <li>Arquitetura multi-agente em LangGraph e Gemini 2.5 Flash para curadoria e classificação de conteúdo.</li>
                     <li>Gerador de templates HTML responsivos e distribuição automática por e-mail.</li>
@@ -471,57 +540,57 @@
             <div class="entry">
                 <div class="entry-head">
                     <div>
-                        <div class="entry-title">Análise de Dados do Sinasc</div>
-                        <div class="entry-role">Análise exploratória e estatística</div>
+                        <div class="entry-title" data-i18n="projSinascTitle">Análise de Dados do Sinasc</div>
+                        <div class="entry-role" data-i18n="projSinascRole">Análise exploratória e estatística</div>
                     </div>
-                    <div class="entry-date">Python e Google Colab</div>
+                    <div class="entry-date" data-i18n="projSinascDate">Python e Google Colab</div>
                 </div>
-                <ul class="bullets">
+                <ul class="bullets" data-i18n-bullets="projSinascBullets">
                     <li>Análise exploratória com foco em correlação linear, com relatórios e apresentação dos resultados para a disciplina de Análise e Comunicação de Dados.</li>
                 </ul>
             </div>
         </section>
 
         <section>
-            <h2 class="label">Formação</h2>
+            <h2 class="label" data-i18n="secEducation">Formação</h2>
             <div class="entry">
                 <div class="entry-head">
                     <div>
-                        <div class="entry-title">Engenharia de Software</div>
-                        <div class="entry-role">Universidade Federal de Goiás (UFG)</div>
+                        <div class="entry-title" data-i18n="eduDegree">Engenharia de Software</div>
+                        <div class="entry-role" data-i18n="eduSchool">Universidade Federal de Goiás (UFG)</div>
                     </div>
-                    <div class="entry-date">2025 a 2029</div>
+                    <div class="entry-date" data-i18n="eduDate">2025 a 2029</div>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2 class="label">Competências</h2>
+            <h2 class="label" data-i18n="secSkills">Competências</h2>
             <dl class="skills">
-                <dt>Linguagens</dt>
-                <dd>Python, Go, JavaScript, TypeScript, SQL</dd>
-                <dt>Dados</dt>
-                <dd>Pandas, Airflow, dbt, PostgreSQL, Redis, Kafka</dd>
-                <dt>IA</dt>
-                <dd>Integração de LLMs, engenharia de prompt, agentes, LangChain, LangGraph, Crawl4AI</dd>
-                <dt>Cloud e DevOps</dt>
-                <dd>Google Cloud Platform, Docker, Terraform, GitHub Actions, CI/CD</dd>
-                <dt>BI e automação</dt>
-                <dd>Power BI, Looker Studio, Google Sheets, n8n</dd>
+                <dt data-i18n="skillLangLabel">Linguagens</dt>
+                <dd data-i18n="skillLangVal">Python, Go, JavaScript, TypeScript, SQL</dd>
+                <dt data-i18n="skillDataLabel">Dados</dt>
+                <dd data-i18n="skillDataVal">Pandas, Airflow, dbt, PostgreSQL, Redis, Kafka</dd>
+                <dt data-i18n="skillAiLabel">IA</dt>
+                <dd data-i18n="skillAiVal">Integração de LLMs, engenharia de prompt, agentes, LangChain, LangGraph, Crawl4AI</dd>
+                <dt data-i18n="skillCloudLabel">Cloud e DevOps</dt>
+                <dd data-i18n="skillCloudVal">Google Cloud Platform, Docker, Terraform, GitHub Actions, CI/CD</dd>
+                <dt data-i18n="skillBiLabel">BI e automação</dt>
+                <dd data-i18n="skillBiVal">Power BI, Looker Studio, Google Sheets, n8n</dd>
             </dl>
         </section>
 
         <section>
-            <h2 class="label">Idiomas</h2>
-            <ul class="inline-list">
+            <h2 class="label" data-i18n="secLanguages">Idiomas</h2>
+            <ul class="inline-list" data-i18n-inline="languages">
                 <li><strong>Inglês:</strong> intermediário</li>
                 <li><strong>Espanhol:</strong> intermediário</li>
             </ul>
         </section>
 
         <section>
-            <h2 class="label">Reconhecimentos</h2>
-            <ul class="inline-list">
+            <h2 class="label" data-i18n="secAwards">Reconhecimentos</h2>
+            <ul class="inline-list" data-i18n-inline="awards">
                 <li><strong>Embaixador Estudantil em Inteligência Artificial</strong>, Google, 2026.</li>
                 <li><strong>Menção honrosa</strong>, Maratona SBC de Computação, 2026.</li>
                 <li><strong>Olimpíada Brasileira de Informática</strong>, nível sênior, 2026.</li>
@@ -530,7 +599,396 @@
 
     </div>
 
-    <button class="print-btn" type="button" onclick="window.print()">Salvar em PDF</button>
+    <button class="print-btn" type="button" onclick="window.print()" data-i18n="printBtn">Salvar em PDF</button>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = 'curriculo-lang';
+
+            const TRANSLATIONS = {
+                pt: {
+                    htmlLang: 'pt-BR',
+                    title: 'Dhiego Andrade - Engenharia de IA e Dados',
+                    description: 'Currículo de Dhiego Andrade, Engenharia de Software na UFG, com atuação em engenharia de dados, agentes de IA e automação.',
+                    langBarAria: 'Idioma do currículo',
+                    langSwitchAria: 'Selecionar idioma',
+                    headline: 'Engenharia de IA e Dados · Engenharia de Software na UFG',
+                    location: 'Brasília, DF',
+                    secProfile: 'Perfil',
+                    summaryBody: 'Engenharia de Software na UFG, atuando em análise de dados e IA no setor de marketing digital. Construo automações e agentes que rodam em produção, com foco em pipelines de dados, integração de LLMs e geração de relatórios que substituem trabalho manual. ',
+                    summaryObjectiveLabel: 'Objetivo:',
+                    summaryObjectiveText: ' posição em Engenharia de IA ou Engenharia de Dados.',
+                    secExperience: 'Experiência',
+                    expChatplusRole: 'Analista de Dados de Marketing · antes, estagiário',
+                    expChatplusDate: '08/2025 a atual',
+                    expChatplusBullets: [
+                        'Desenvolvi em Python e Pandas o script de análise de campanhas de WhatsApp que reduziu em 90% o tempo de geração de insights no Google Sheets.',
+                        'Construí automações, chatbots e agentes de IA em n8n para atendimento no WhatsApp, com engenharia de prompt e baixa intervenção humana.',
+                        'Apliquei categorização de clientes e segmentação com IA em campanhas: investimento de R$ 101,68 com retorno de R$ 34.318,51 em vendas.',
+                        'Estruturei ingestão automática de métricas do Google Ads para o Sheets, com visualização no Looker Studio.',
+                        'Criei sistema de telemetria e tratamento de exceções em JavaScript e n8n para captura de falhas em produção e suporte técnico preditivo.',
+                        'Executei rotinas de limpeza e tratamento de dados com Python, Pandas, Google Sheets e Excel.'
+                    ],
+                    expWebbaRole: 'Desenvolvedor Fullstack',
+                    expWebbaDate: '12/2025 a 02/2026',
+                    expWebbaBullets: [
+                        'Arquitetei sistema de multiatendimento em tempo real com persistência de mensagens em Golang (Fiber), Node.js, TypeScript e React.',
+                        'Implementei integração com a API Whatsmeow e com a API Oficial do WhatsApp, incluindo criação e homologação de aplicativos no painel Meta.',
+                        'Desenvolvi integração assíncrona com ChatGPT, Claude e Gemini para automação de conversas.',
+                        'Gerenciei mensageria e cache distribuído com Apache Kafka, Redis e PostgreSQL em Docker.'
+                    ],
+                    secProjects: 'Projetos',
+                    projUrbanRole: 'Infraestrutura em nuvem',
+                    projUrbanDate: 'Google Cloud',
+                    projUrbanBullets: [
+                        'Provisão de infraestrutura como código na GCP com Terraform.',
+                        'Scripts de CI/CD modularizados para deploy automatizado e isolamento entre homologação e produção.'
+                    ],
+                    projNewsTitle: 'Automação de Newsletter com IA',
+                    projNewsRole: 'Pipeline ETL e multi-agente',
+                    projNewsDate: 'Python e LangGraph',
+                    projNewsBullets: [
+                        'Pipeline de web scraping em portais de notícias com Python e BeautifulSoup.',
+                        'Arquitetura multi-agente em LangGraph e Gemini 2.5 Flash para curadoria e classificação de conteúdo.',
+                        'Gerador de templates HTML responsivos e distribuição automática por e-mail.'
+                    ],
+                    projSinascTitle: 'Análise de Dados do Sinasc',
+                    projSinascRole: 'Análise exploratória e estatística',
+                    projSinascDate: 'Python e Google Colab',
+                    projSinascBullets: [
+                        'Análise exploratória com foco em correlação linear, com relatórios e apresentação dos resultados para a disciplina de Análise e Comunicação de Dados.'
+                    ],
+                    secEducation: 'Formação',
+                    eduDegree: 'Engenharia de Software',
+                    eduSchool: 'Universidade Federal de Goiás (UFG)',
+                    eduDate: '2025 a 2029',
+                    secSkills: 'Competências',
+                    skillLangLabel: 'Linguagens',
+                    skillLangVal: 'Python, Go, JavaScript, TypeScript, SQL',
+                    skillDataLabel: 'Dados',
+                    skillDataVal: 'Pandas, Airflow, dbt, PostgreSQL, Redis, Kafka',
+                    skillAiLabel: 'IA',
+                    skillAiVal: 'Integração de LLMs, engenharia de prompt, agentes, LangChain, LangGraph, Crawl4AI',
+                    skillCloudLabel: 'Cloud e DevOps',
+                    skillCloudVal: 'Google Cloud Platform, Docker, Terraform, GitHub Actions, CI/CD',
+                    skillBiLabel: 'BI e automação',
+                    skillBiVal: 'Power BI, Looker Studio, Google Sheets, n8n',
+                    secLanguages: 'Idiomas',
+                    languages: [
+                        { bold: 'Inglês:', rest: ' intermediário' },
+                        { bold: 'Espanhol:', rest: ' intermediário' }
+                    ],
+                    secAwards: 'Reconhecimentos',
+                    awards: [
+                        { bold: 'Embaixador Estudantil em Inteligência Artificial', rest: ', Google, 2026.' },
+                        { bold: 'Menção honrosa', rest: ', Maratona SBC de Computação, 2026.' },
+                        { bold: 'Olimpíada Brasileira de Informática', rest: ', nível sênior, 2026.' }
+                    ],
+                    printBtn: 'Salvar em PDF'
+                },
+                en: {
+                    htmlLang: 'en',
+                    title: 'Dhiego Andrade - AI & Data Engineering',
+                    description: 'Resume of Dhiego Andrade, Software Engineering student at UFG focused on data engineering, AI agents, and automation.',
+                    langBarAria: 'Resume language',
+                    langSwitchAria: 'Select language',
+                    headline: 'AI & Data Engineering · Software Engineering at UFG',
+                    location: 'Brasília, Brazil',
+                    secProfile: 'Profile',
+                    summaryBody: 'Software Engineering student at UFG working in data analytics and AI in digital marketing. I build production automations and AI agents focused on data pipelines, LLM integrations, and automated reporting that replaces manual workflows. ',
+                    summaryObjectiveLabel: 'Objective:',
+                    summaryObjectiveText: ' AI Engineering or Data Engineering role.',
+                    secExperience: 'Experience',
+                    expChatplusRole: 'Marketing Data Analyst · previously Intern',
+                    expChatplusDate: '08/2025 – Present',
+                    expChatplusBullets: [
+                        'Developed a Python and Pandas script for WhatsApp campaign analysis, cutting insight generation time in Google Sheets by 90%.',
+                        'Built automations, chatbots, and AI agents in n8n for WhatsApp customer service using prompt engineering with minimal human intervention.',
+                        'Applied AI-driven customer categorization and segmentation to campaigns, turning BRL 101.68 in ad spend into BRL 34,318.51 in sales.',
+                        'Structured automated ingestion of Google Ads metrics into Google Sheets with dashboards in Looker Studio.',
+                        'Created a telemetry and exception-handling system in JavaScript and n8n to capture production failures and enable predictive technical support.',
+                        'Executed data cleaning and preprocessing routines using Python, Pandas, Google Sheets, and Excel.'
+                    ],
+                    expWebbaRole: 'Fullstack Developer',
+                    expWebbaDate: '12/2025 – 02/2026',
+                    expWebbaBullets: [
+                        'Architected a real-time multi-agent customer support system with message persistence using Go (Fiber), Node.js, TypeScript, and React.',
+                        'Implemented integrations with the Whatsmeow API and the Official WhatsApp API, including app creation and approval in the Meta dashboard.',
+                        'Developed asynchronous integrations with ChatGPT, Claude, and Gemini for automated conversations.',
+                        'Managed distributed messaging and caching with Apache Kafka, Redis, and PostgreSQL in Docker.'
+                    ],
+                    secProjects: 'Projects',
+                    projUrbanRole: 'Cloud infrastructure',
+                    projUrbanDate: 'Google Cloud',
+                    projUrbanBullets: [
+                        'Provisioned infrastructure as code on GCP using Terraform.',
+                        'Built modular CI/CD pipelines for automated deployments and environment isolation between staging and production.'
+                    ],
+                    projNewsTitle: 'AI Newsletter Automation',
+                    projNewsRole: 'ETL & multi-agent pipeline',
+                    projNewsDate: 'Python & LangGraph',
+                    projNewsBullets: [
+                        'Web scraping pipeline for news portals built with Python and BeautifulSoup.',
+                        'Multi-agent architecture in LangGraph and Gemini 2.5 Flash for automated content curation and classification.',
+                        'Responsive HTML template generator with automated email distribution.'
+                    ],
+                    projSinascTitle: 'Sinasc Data Analysis',
+                    projSinascRole: 'Exploratory & statistical analysis',
+                    projSinascDate: 'Python & Google Colab',
+                    projSinascBullets: [
+                        'Exploratory data analysis focused on linear correlation on Brazilian live birth records (Sinasc), with reports and presentations for the Data Analysis & Communication course.'
+                    ],
+                    secEducation: 'Education',
+                    eduDegree: 'B.S. in Software Engineering',
+                    eduSchool: 'Federal University of Goiás (UFG)',
+                    eduDate: '2025 – 2029',
+                    secSkills: 'Skills',
+                    skillLangLabel: 'Languages',
+                    skillLangVal: 'Python, Go, JavaScript, TypeScript, SQL',
+                    skillDataLabel: 'Data',
+                    skillDataVal: 'Pandas, Airflow, dbt, PostgreSQL, Redis, Kafka',
+                    skillAiLabel: 'AI',
+                    skillAiVal: 'LLM integration, prompt engineering, AI agents, LangChain, LangGraph, Crawl4AI',
+                    skillCloudLabel: 'Cloud & DevOps',
+                    skillCloudVal: 'Google Cloud Platform, Docker, Terraform, GitHub Actions, CI/CD',
+                    skillBiLabel: 'BI & Automation',
+                    skillBiVal: 'Power BI, Looker Studio, Google Sheets, n8n',
+                    secLanguages: 'Languages',
+                    languages: [
+                        { bold: 'Portuguese:', rest: ' native' },
+                        { bold: 'English:', rest: ' intermediate' },
+                        { bold: 'Spanish:', rest: ' intermediate' }
+                    ],
+                    secAwards: 'Honors & Awards',
+                    awards: [
+                        { bold: 'Google Student Ambassador in AI', rest: ', Google, 2026.' },
+                        { bold: 'Honorable Mention', rest: ', SBC Programming Marathon (ICPC Brazil), 2026.' },
+                        { bold: 'Brazilian Olympiad in Informatics (OBI)', rest: ', Senior Level, 2026.' }
+                    ],
+                    printBtn: 'Save as PDF'
+                },
+                es: {
+                    htmlLang: 'es',
+                    title: 'Dhiego Andrade - Ingeniería de IA y Datos',
+                    description: 'Currículum de Dhiego Andrade, estudiante de Ingeniería de Software en la UFG, enfocado en ingeniería de datos, agentes de IA y automatización.',
+                    langBarAria: 'Idioma del currículum',
+                    langSwitchAria: 'Seleccionar idioma',
+                    headline: 'Ingeniería de IA y Datos · Ingeniería de Software en la UFG',
+                    location: 'Brasilia, Brasil',
+                    secProfile: 'Perfil',
+                    summaryBody: 'Estudiante de Ingeniería de Software en la UFG, con actuación en análisis de datos e IA en el sector de marketing digital. Construyo automatizaciones y agentes en producción, con foco en pipelines de datos, integración de LLMs y generación de informes que sustituyen trabajo manual. ',
+                    summaryObjectiveLabel: 'Objetivo:',
+                    summaryObjectiveText: ' posición en Ingeniería de IA o Ingeniería de Datos.',
+                    secExperience: 'Experiencia',
+                    expChatplusRole: 'Analista de Datos de Marketing · anteriormente, pasante',
+                    expChatplusDate: '08/2025 – Actualidad',
+                    expChatplusBullets: [
+                        'Desarrollé en Python y Pandas el script de análisis de campañas de WhatsApp que redujo en un 90% el tiempo de generación de insights en Google Sheets.',
+                        'Construí automatizaciones, chatbots y agentes de IA en n8n para atención al cliente en WhatsApp, con ingeniería de prompts y baja intervención humana.',
+                        'Apliqué categorización de clientes y segmentación con IA en campañas: inversión de BRL 101,68 con retorno de BRL 34.318,51 en ventas.',
+                        'Estructuré la ingesta automática de métricas de Google Ads hacia Google Sheets, con visualización en Looker Studio.',
+                        'Creé un sistema de telemetría y manejo de excepciones en JavaScript y n8n para captura de fallos en producción y soporte técnico predictivo.',
+                        'Ejecuté rutinas de limpieza y tratamiento de datos con Python, Pandas, Google Sheets y Excel.'
+                    ],
+                    expWebbaRole: 'Desarrollador Fullstack',
+                    expWebbaDate: '12/2025 – 02/2026',
+                    expWebbaBullets: [
+                        'Arquitecté un sistema de multiatención en tiempo real con persistencia de mensajes en Golang (Fiber), Node.js, TypeScript y React.',
+                        'Implementé integraciones con la API Whatsmeow y la API Oficial de WhatsApp, incluyendo creación y homologación de aplicaciones en el panel de Meta.',
+                        'Desarrollé integración asíncrona con ChatGPT, Claude y Gemini para automatización de conversaciones.',
+                        'Gestioné mensajería y caché distribuida con Apache Kafka, Redis y PostgreSQL en Docker.'
+                    ],
+                    secProjects: 'Proyectos',
+                    projUrbanRole: 'Infraestructura en la nube',
+                    projUrbanDate: 'Google Cloud',
+                    projUrbanBullets: [
+                        'Aprovisionamiento de infraestructura como código en GCP con Terraform.',
+                        'Scripts de CI/CD modularizados para despliegue automatizado y aislamiento entre entornos de pruebas y producción.'
+                    ],
+                    projNewsTitle: 'Automatización de Newsletter con IA',
+                    projNewsRole: 'Pipeline ETL y multiagente',
+                    projNewsDate: 'Python y LangGraph',
+                    projNewsBullets: [
+                        'Pipeline de web scraping en portales de noticias con Python y BeautifulSoup.',
+                        'Arquitectura multiagente en LangGraph y Gemini 2.5 Flash para curaduría y clasificación de contenido.',
+                        'Generador de plantillas HTML responsivas y distribución automática por correo electrónico.'
+                    ],
+                    projSinascTitle: 'Análisis de Datos de Sinasc',
+                    projSinascRole: 'Análisis exploratorio y estadístico',
+                    projSinascDate: 'Python y Google Colab',
+                    projSinascBullets: [
+                        'Análisis exploratorio con foco en correlación lineal sobre datos de nacidos vivos de Brasil (Sinasc), con informes y presentación de resultados para la asignatura de Análisis y Comunicación de Datos.'
+                    ],
+                    secEducation: 'Formación',
+                    eduDegree: 'Ingeniería de Software',
+                    eduSchool: 'Universidad Federal de Goiás (UFG)',
+                    eduDate: '2025 – 2029',
+                    secSkills: 'Habilidades',
+                    skillLangLabel: 'Lenguajes',
+                    skillLangVal: 'Python, Go, JavaScript, TypeScript, SQL',
+                    skillDataLabel: 'Datos',
+                    skillDataVal: 'Pandas, Airflow, dbt, PostgreSQL, Redis, Kafka',
+                    skillAiLabel: 'IA',
+                    skillAiVal: 'Integración de LLMs, ingeniería de prompts, agentes, LangChain, LangGraph, Crawl4AI',
+                    skillCloudLabel: 'Cloud y DevOps',
+                    skillCloudVal: 'Google Cloud Platform, Docker, Terraform, GitHub Actions, CI/CD',
+                    skillBiLabel: 'BI y automatización',
+                    skillBiVal: 'Power BI, Looker Studio, Google Sheets, n8n',
+                    secLanguages: 'Idiomas',
+                    languages: [
+                        { bold: 'Portugués:', rest: ' nativo' },
+                        { bold: 'Inglés:', rest: ' intermedio' },
+                        { bold: 'Español:', rest: ' intermedio' }
+                    ],
+                    secAwards: 'Reconocimientos',
+                    awards: [
+                        { bold: 'Embajador Estudiantil en Inteligencia Artificial', rest: ', Google, 2026.' },
+                        { bold: 'Mención honorífica', rest: ', Maratón SBC de Programación (ICPC Brasil), 2026.' },
+                        { bold: 'Olimpiada Brasileña de Informática (OBI)', rest: ', nivel sénior, 2026.' }
+                    ],
+                    printBtn: 'Guardar en PDF'
+                }
+            };
+
+            function normalizeLang(value) {
+                if (!value) return null;
+                const clean = String(value).trim().toLowerCase();
+                if (clean === 'pt' || clean === 'pt-br') return 'pt';
+                if (clean === 'en' || clean === 'en-us' || clean === 'en-gb') return 'en';
+                if (clean === 'es' || clean === 'es-es' || clean === 'es-419') return 'es';
+                return null;
+            }
+
+            function renderBullets(listEl, items) {
+                const fragment = document.createDocumentFragment();
+                for (let i = 0; i < items.length; i++) {
+                    const li = document.createElement('li');
+                    li.textContent = items[i];
+                    fragment.appendChild(li);
+                }
+                listEl.replaceChildren(fragment);
+            }
+
+            function renderInlineList(listEl, items) {
+                const fragment = document.createDocumentFragment();
+                for (let i = 0; i < items.length; i++) {
+                    const li = document.createElement('li');
+                    const strong = document.createElement('strong');
+                    strong.textContent = items[i].bold;
+                    li.appendChild(strong);
+                    li.appendChild(document.createTextNode(items[i].rest));
+                    fragment.appendChild(li);
+                }
+                listEl.replaceChildren(fragment);
+            }
+
+            function applyLanguage(lang, options) {
+                const dict = TRANSLATIONS[lang];
+                if (!dict) return;
+
+                document.documentElement.lang = dict.htmlLang;
+                document.title = dict.title;
+
+                const metaDesc = document.querySelector('meta[name="description"]');
+                if (metaDesc) {
+                    metaDesc.setAttribute('content', dict.description);
+                }
+
+                const textEls = document.querySelectorAll('[data-i18n]');
+                for (let i = 0; i < textEls.length; i++) {
+                    const key = textEls[i].getAttribute('data-i18n');
+                    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                        textEls[i].textContent = dict[key];
+                    }
+                }
+
+                const ariaEls = document.querySelectorAll('[data-i18n-aria]');
+                for (let i = 0; i < ariaEls.length; i++) {
+                    const key = ariaEls[i].getAttribute('data-i18n-aria');
+                    if (Object.prototype.hasOwnProperty.call(dict, key)) {
+                        ariaEls[i].setAttribute('aria-label', dict[key]);
+                    }
+                }
+
+                const bulletLists = document.querySelectorAll('[data-i18n-bullets]');
+                for (let i = 0; i < bulletLists.length; i++) {
+                    const key = bulletLists[i].getAttribute('data-i18n-bullets');
+                    if (Array.isArray(dict[key])) {
+                        renderBullets(bulletLists[i], dict[key]);
+                    }
+                }
+
+                const inlineLists = document.querySelectorAll('[data-i18n-inline]');
+                for (let i = 0; i < inlineLists.length; i++) {
+                    const key = inlineLists[i].getAttribute('data-i18n-inline');
+                    if (Array.isArray(dict[key])) {
+                        renderInlineList(inlineLists[i], dict[key]);
+                    }
+                }
+
+                const buttons = document.querySelectorAll('.lang-btn');
+                for (let i = 0; i < buttons.length; i++) {
+                    const isCurrent = buttons[i].getAttribute('data-lang') === lang;
+                    buttons[i].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+                }
+
+                if (options && options.persist) {
+                    try {
+                        window.localStorage.setItem(STORAGE_KEY, lang);
+                    } catch (e) {
+                        // Ignore storage errors in restricted contexts
+                    }
+                }
+
+                if (options && options.syncUrl && window.location.protocol !== 'file:') {
+                    try {
+                        const url = new URL(window.location.href);
+                        if (lang === 'pt') {
+                            url.searchParams.delete('lang');
+                        } else {
+                            url.searchParams.set('lang', lang);
+                        }
+                        window.history.replaceState(null, '', url.toString());
+                    } catch (e) {
+                        // Ignore history errors
+                    }
+                }
+            }
+
+            let initialLang = null;
+            try {
+                initialLang = normalizeLang(new URLSearchParams(window.location.search).get('lang'));
+            } catch (e) {
+                initialLang = null;
+            }
+
+            if (!initialLang) {
+                try {
+                    initialLang = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
+                } catch (e) {
+                    initialLang = null;
+                }
+            }
+
+            if (!initialLang) {
+                initialLang = 'pt';
+            }
+
+            if (initialLang !== 'pt') {
+                applyLanguage(initialLang, { persist: false, syncUrl: false });
+            }
+
+            const langButtons = document.querySelectorAll('.lang-btn');
+            for (let i = 0; i < langButtons.length; i++) {
+                langButtons[i].addEventListener('click', function () {
+                    const chosen = normalizeLang(this.getAttribute('data-lang'));
+                    if (chosen) {
+                        applyLanguage(chosen, { persist: true, syncUrl: true });
+                    }
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>
